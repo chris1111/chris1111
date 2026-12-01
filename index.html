@@ -104,132 +104,77 @@
             border: 1px solid rgba(139,92,246,0.2); animation: futurePulse 3s ease-in-out infinite;
         }
 
-        /* ================= Utilities Slider ================= */
-        .slideshow-wrap { position: relative; }
-        .slideshow {
-            position: relative; border-radius: 1.25rem; overflow: hidden;
-            height: min(62vh, 540px); background: #0b0b0e;
-            border: 1px solid rgba(255,255,255,0.06); outline: none;
-            box-shadow: 0 30px 70px -30px rgba(0,0,0,0.8), 0 0 90px -50px rgba(249,115,22,0.35);
-            animation: borderGlow 6s ease-in-out infinite;
+        /* ================= Utilities Gallery ================= */
+        .util-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem; margin-bottom: 2rem; }
+        .util-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .45rem; }
+        .util-chip {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 11px; font-weight: 600; color: #a1a1aa; cursor: pointer;
+            padding: 6px 13px; border-radius: 999px; outline: none;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            transition: all .25s ease;
         }
-        .slideshow:focus-visible { border-color: rgba(249,115,22,0.45); }
+        .util-chip:hover, .util-chip:focus-visible { color: #f4f4f5; border-color: rgba(249,115,22,0.35); }
+        .util-chip .n { font-size: 10px; font-weight: 500; color: #71717a; transition: color .25s ease; }
+        .util-chip.active { color: #18181b; background: linear-gradient(135deg, #f97316, #ea580c); border-color: transparent; box-shadow: 0 4px 16px -4px rgba(249,115,22,.55); }
+        .util-chip.active .n { color: rgba(24,24,27,.7); }
 
-        .slide {
-            position: absolute; inset: 0; margin: 0;
-            display: flex; align-items: center; justify-content: center;
-            opacity: 0; z-index: 1; transform: scale(1.04);
-            transition: opacity .9s ease, transform 1.4s ease; pointer-events: none;
+        .util-search { position: relative; }
+        .util-search .iconify { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #71717a; font-size: 14px; pointer-events: none; }
+        .util-search input {
+            width: 230px; padding: 7px 14px 7px 34px; border-radius: 999px;
+            font-size: 12px; color: #f4f4f5; outline: none;
+            background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            transition: all .25s ease;
         }
-        .slide.active { opacity: 1; z-index: 2; transform: scale(1); pointer-events: auto; }
+        .util-search input::placeholder { color: #71717a; }
+        .util-search input:focus { border-color: rgba(249,115,22,0.45); background: rgba(249,115,22,0.05); }
 
-        .slide-bg {
-            position: absolute; inset: -60px;
-            background-size: cover; background-position: center;
-            filter: blur(50px) brightness(.32) saturate(1.4); transform: scale(1.15);
+        .util-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+        .util-card {
+            position: relative; display: flex; flex-direction: column; overflow: hidden;
+            padding: 1.25rem; border-radius: 1.1rem; text-decoration: none; color: inherit;
+            background: rgba(24,24,27,0.4); border: 1px solid rgba(255,255,255,0.06);
+            transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+            animation: utilIn .45s ease both;
         }
+        .util-card::before {
+            content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0;
+            background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(249,115,22,0.12), transparent 70%);
+            transition: opacity .35s ease;
+        }
+        .util-card:hover, .util-card:focus-visible {
+            outline: none; transform: translateY(-4px); border-color: rgba(249,115,22,0.4);
+            box-shadow: 0 18px 40px -16px rgba(0,0,0,0.7), 0 0 30px -12px rgba(249,115,22,0.3);
+        }
+        .util-card:hover::before, .util-card:focus-visible::before { opacity: 1; }
+        .util-card.hide { display: none; }
+        @keyframes utilIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-        /* Whole image = DIRECT LINK to the project */
-        .slide-link {
-            position: relative; z-index: 2; display: flex; align-items: center; justify-content: center;
-            max-width: 92%; max-height: 74%; cursor: pointer;
-        }
-        .slide-content {
-            width: auto; height: auto; max-width: 100%; max-height: 74vh;
-            object-fit: contain; border-radius: 10px;
-            box-shadow: 0 25px 60px -18px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.08);
-            transition: transform .5s ease;
-        }
-        .slide-link:hover .slide-content { transform: scale(1.025); }
-        .slide.active .slide-content { animation: slideZoom 8s ease-out forwards; }
-        @keyframes slideZoom { from { transform: scale(1); } to { transform: scale(1.03); } }
+        .util-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; }
+        .util-icon { position: relative; width: 72px; height: 72px; flex-shrink: 0; }
+        .util-icon img { position: relative; width: 100%; height: 100%; object-fit: contain; transition: transform .4s cubic-bezier(.34,1.56,.64,1); }
+        .util-icon .glow { position: absolute; inset: 8px; filter: blur(18px) saturate(1.6); opacity: .45; transition: opacity .35s ease; }
+        .util-card:hover .util-icon img { transform: scale(1.08) rotate(-3deg); }
+        .util-card:hover .util-icon .glow { opacity: .8; }
+        .util-arrow { color: #52525b; font-size: 16px; transition: all .3s ease; }
+        .util-card:hover .util-arrow { color: #f97316; transform: translate(2px, -2px); }
 
-        .slide-caption {
-            position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
-            padding: 3.4rem 1.4rem 4.6rem; pointer-events: none;
-            background: linear-gradient(to top, rgba(9,9,11,.96) 25%, rgba(9,9,11,.6) 65%, transparent);
+        .util-tag {
+            align-self: flex-start; font-size: 9px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+            color: #f97316; background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.22);
+            padding: 2px 8px; border-radius: 999px; margin-bottom: .55rem;
         }
-        .slide-caption a { pointer-events: auto; }
-        .slide.active .slide-caption > div { animation: captionUp .8s cubic-bezier(.22,1,.36,1) .25s both; }
-        @keyframes captionUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-
-        .caption-tag {
-            display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: .18em;
-            text-transform: uppercase; color: #f97316;
-            background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.25);
-            padding: 3px 8px; border-radius: 999px; margin-bottom: .5rem;
+        .util-name { font-size: .95rem; font-weight: 700; color: #f4f4f5; letter-spacing: -.01em; line-height: 1.25; margin-bottom: .35rem; word-break: break-word; }
+        .util-desc {
+            font-size: .74rem; line-height: 1.5; color: #8b8b93; margin-bottom: 1rem;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
         }
-        .caption-title { font-size: 1.05rem; font-weight: 700; color: #f4f4f5; letter-spacing: -.01em; }
-        .caption-sub {
-            font-size: .75rem; color: #a1a1aa; margin-top: .15rem; max-width: 640px;
-            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-        }
-        .caption-row { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .65rem; }
-        .caption-stats { display: inline-flex; align-items: center; gap: 10px; font-size: 10px; color: #8b8b93; font-weight: 500; }
-        .caption-stats .iconify { font-size: 12px; }
+        .util-stats { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 10px; color: #8b8b93; font-weight: 500; }
+        .util-stats span { display: inline-flex; align-items: center; gap: 4px; }
+        .util-stats .iconify { font-size: 12px; }
         .lang-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
-
-        .caption-link {
-            display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
-            font-size: 11px; font-weight: 700; color: #18181b;
-            background: linear-gradient(135deg, #f97316, #ea580c);
-            padding: 6px 13px; border-radius: 999px; text-decoration: none;
-            transition: all .3s ease; box-shadow: 0 4px 14px -4px rgba(249,115,22,.5);
-        }
-        .caption-link:hover { transform: scale(1.07); box-shadow: 0 6px 20px -4px rgba(249,115,22,.75); }
-        .caption-link .iconify { font-size: 13px; }
-
-        /* Progress bar — bottom edge, inside the slider */
-        .slide-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 8; background: rgba(255,255,255,.05); }
-        .slide-progress-bar {
-            height: 100%; width: 0%;
-            background: linear-gradient(90deg, #f97316, #fb923c); box-shadow: 0 0 14px rgba(249,115,22,.7);
-        }
-
-        .slide-counter {
-            position: absolute; top: .9rem; left: .9rem; z-index: 6;
-            font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: .12em; color: #d4d4d8;
-            background: rgba(9,9,11,.55); border: 1px solid rgba(255,255,255,.1);
-            backdrop-filter: blur(10px); padding: 5px 10px; border-radius: 999px;
-        }
-
-        /* ⏸ PAUSE — bottom-right, INSIDE the slider */
-        .slide-toggle {
-            position: absolute; bottom: .85rem; right: .95rem; z-index: 8;
-            width: 40px; height: 40px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; outline: none; color: #f4f4f5;
-            background: rgba(9,9,11,.55); border: 1px solid rgba(255,255,255,.12);
-            backdrop-filter: blur(10px); transition: all .3s ease;
-        }
-        .slide-toggle:hover { transform: scale(1.1); border-color: rgba(249,115,22,.5); color: #fb923c; }
-        .slide-toggle:active { transform: scale(.95); }
-        .slide-toggle.playing {
-            background: linear-gradient(135deg, #f97316, #ea580c);
-            border-color: transparent; color: #18181b;
-            box-shadow: 0 4px 18px -4px rgba(249,115,22,.6);
-        }
-        .slide-toggle.playing:hover { color: #18181b; box-shadow: 0 6px 24px -4px rgba(249,115,22,.8); }
-
-        .slide-arrow {
-            position: absolute; top: 50%; transform: translateY(-50%); z-index: 6;
-            width: 38px; height: 38px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; outline: none; color: #a1a1aa;
-            background: rgba(9,9,11,.5); border: 1px solid rgba(255,255,255,.1);
-            backdrop-filter: blur(10px); transition: all .3s ease; opacity: .7;
-        }
-        .slide-arrow:hover { opacity: 1; color: #f97316; border-color: rgba(249,115,22,.45); transform: translateY(-50%) scale(1.08); }
-        .slide-arrow.prev { left: .8rem; } .slide-arrow.next { right: .8rem; }
-
-        .slide-bottom { position: absolute; left: 0; right: 0; bottom: 1.9rem; z-index: 6; display: flex; justify-content: center; pointer-events: none; }
-        .slide-dots { display: flex; align-items: center; gap: 6px; pointer-events: auto; flex-wrap: wrap; justify-content: center; max-width: 90%; }
-        .slide-dot {
-            width: 6px; height: 6px; border-radius: 999px; border: none; padding: 0;
-            background: rgba(255,255,255,.22); cursor: pointer; transition: all .35s ease; outline: none;
-        }
-        .slide-dot:hover { background: rgba(255,255,255,.45); }
-        .slide-dot.active { width: 22px; background: linear-gradient(90deg, #f97316, #fb923c); box-shadow: 0 0 12px rgba(249,115,22,.55); }
+        .util-empty { display: none; text-align: center; color: #71717a; font-size: 13px; padding: 3rem 0; }
 
         /* 🥮 View all repositories button */
         .view-all-btn {
@@ -269,13 +214,12 @@
             .contrib-cell:hover { transform: scale(1.5); }
             .back-to-top { bottom: 1.25rem; right: 1.25rem; width: 46px; height: 46px; }
             .back-to-top .iconify { font-size: 19px; }
-            .slideshow { height: 400px; border-radius: 1rem; }
-            .slide-counter { display: none; }
-            .slide-arrow { width: 32px; height: 32px; }
-            .slide-toggle { width: 36px; height: 36px; bottom: .75rem; right: .75rem; }
-            .caption-sub, .caption-stats { display: none; }
-            .caption-title { font-size: .9rem; }
-            .slide-caption { padding: 2.6rem 1rem 4rem; }
+            .util-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+            .util-card { padding: 1rem; }
+            .util-icon { width: 56px; height: 56px; }
+            .util-desc { -webkit-line-clamp: 2; }
+            .util-search input { width: 100%; }
+            .util-search { width: 100%; max-width: 320px; }
         }
     </style>
 </head>
@@ -560,8 +504,7 @@
 <div class="section-divider max-w-5xl mx-auto"></div>
 
 <!-- ============================================================ -->
-<!-- UTILITIES SLIDER — replaces the old utility cards grid       -->
-<!-- 26 slides, every slide = direct link to the project          -->
+<!-- UTILITIES GALLERY — filterable cards, each card = link to the project -->
 <!-- ============================================================ -->
 <section id="repos" class="py-24 px-6">
     <div class="max-w-5xl mx-auto">
@@ -573,21 +516,16 @@
             <span class="repo-count-badge text-xs font-medium text-orange-400 px-4 py-1.5 rounded-full" id="util-badge">Utilities</span>
         </div>
 
-        <div class="reveal slideshow-wrap">
-            <div class="slideshow" id="slideshow" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Utilities showcase">
-                <div class="slide-progress"><div class="slide-progress-bar"></div></div>
-                <div class="slide-counter">01 / 26</div>
-
-                <!-- Slides built automatically from the UTILITIES list in the script -->
-
-                <button class="slide-arrow prev" id="slidePrev" aria-label="Previous slide"><span class="iconify" data-icon="lucide:chevron-left"></span></button>
-                <button class="slide-arrow next" id="slideNext" aria-label="Next slide"><span class="iconify" data-icon="lucide:chevron-right"></span></button>
-                <div class="slide-bottom"><div class="slide-dots"></div></div>
-
-                <!-- ⏸ PAUSE — bottom-right, inside the slider -->
-                <button class="slide-toggle playing" id="slideToggle" aria-label="Pause slideshow"></button>
-            </div>
+        <div class="reveal util-toolbar">
+            <div class="util-chips" id="utilChips" role="tablist" aria-label="Filter utilities"></div>
+            <label class="util-search">
+                <span class="iconify" data-icon="lucide:search"></span>
+                <input type="search" id="utilSearch" placeholder="Search a project…" aria-label="Search a project" autocomplete="off">
+            </label>
         </div>
+
+        <div class="util-grid" id="utilGrid"></div>
+        <p class="util-empty" id="utilEmpty">No project matches your search.</p>
 
         <!-- 🥮 View ALL repositories -->
         <div class="reveal flex items-center justify-center mt-10">
@@ -648,13 +586,13 @@
 
 <script>
 /* ================================================================ */
-/*  ALL 26 UTILITIES — every slide is a DIRECT LINK to the project  */
+/*  ALL UTILITIES — every card is a DIRECT LINK to the project     */
 /* ================================================================ */
 const UTILITIES = [
     { name: 'macOS-RTL-WIFI', url: 'https://github.com/chris1111/macOS-RTL-WIFI', img: 'PICS/Wireless-USB-Big-Sur-Adapter.png', lang: 'Shell', langColor: '#f97316', tag: 'Utility', desc: 'macOS kernel-extension project for Realtek USB Wi-Fi adapters on Intel Macs (Hackintosh with OpenCore or Clover). Station mode, WPA2-Personal, 2.4 GHz and, on dual-band adapters, 5 GHz.', stars: 93, forks: 14 },
     { name: 'OC USB MEDIA', url: 'https://github.com/chris1111/OC-USB-MEDIA', img: 'PICS/OCUSBMEDIA.png', lang: 'Shell', langColor: '#f97316', tag: 'Utility', desc: 'Objective-C project utility for creating a macOS installation USB drive — from macOS High Sierra 10.13 to macOS Tahoe 26, with the option to install OpenCore after the post-installation process.', stars: 93, forks: 14 },
     { name: 'Workshop-Layered-Image-Studio', url: 'https://github.com/chris1111/Workshop-Layered-Image-Studio', img: 'PICS/Workshop.png', lang: 'Shell', langColor: '#f97316', tag: 'Utility', desc: 'The Workshop is a lightweight, privacy-first, browser-based image compositing tool designed for stacking and manipulating transparent images with pixel-perfect precision.', stars: 93, forks: 14 },
-    { name: 'Image Resizer', url: 'https://github.com/chris1111/Image-Resizer', img: 'PICS/ImageResizer.png', lang: 'Shell', langColor: '#f97316', tag: 'Utility', desc: 'This tool is for Resize & convert images to PNG — locally, under the stars.', stars: 93, forks: 14 },
+    { name: 'Wireless-MTUSBLegacy-WIFI', url: 'https://github.com/chris1111/Wireless-MTUSBLegacy-WIFI', img: 'PICS/Wifi-Mediatek-macOS.png', lang: 'Shell', langColor: '#f97316', tag: 'Driver', desc: 'Ralink/MediaTek USB Wi-Fi support on modern macOS, up to macOS Tahoe 26, without root patching. Compatibility shim kext injected by OpenCore or Clover, with the MTUSBWiFiBar menu bar app.', stars: 2 },
     { name: 'SF-Symbols-Composer-PNG', url: 'https://github.com/chris1111/SF-Symbols-Composer-PNG', img: 'PICS/SF-Symbols-Composer-PNG.png', lang: 'Shell', langColor: '#f97316', tag: 'Utility', desc: 'Create Icon from Symbols with Icon Composer.', stars: 93, forks: 14 },
     { name: 'OpenCanopy-Generator', url: 'https://github.com/chris1111/OpenCanopy-Generator', img: 'PICS/OpenCanopy-Generator.png', lang: 'Shell', langColor: '#f97316', tag: 'Utility', desc: 'This tool is for create OpenCore Themes. Create a set of Icon at the good size.', stars: 93, forks: 14 },
     { name: 'Icon-Studio', url: 'https://chris1111.github.io/Icon-Studio/', img: 'PICS/Studio.png', lang: 'Shell', langColor: '#f97316', tag: 'Web App', desc: 'Create and customize your Icon or Avatar in macOS.', stars: 48, forks: 9 },
@@ -677,7 +615,8 @@ const UTILITIES = [
     { name: 'Chameleon', url: 'https://github.com/chris1111/Chameleon', img: 'PICS/Chameleon.png', lang: 'Shell, Objective-C', langColor: '#06b6d4', tag: 'Bootloader', desc: 'Chameleon bootloader custom builds and modifications — legacy bootloader support for macOS on non-Apple hardware.', stars: 2 },
     { name: 'IconSet-Tahoe-Style-Linux-Mac', url: 'https://github.com/chris1111/IconSet-Tahoe-Style-Linux-Mac', img: 'PICS/IconSet-Tahoe-Style-Linux-Mac.png', lang: 'HTML', langColor: '#10b981', tag: 'Icons', desc: 'Tahoe-style icon set for Linux and macOS — a clean, modern icon theme inspired by classic macOS design language.', stars: 10, forks: 1 },
     { name: 'Compress-PNG', url: 'https://github.com/chris1111/Compress-PNG', img: 'PICS/Compress-PNG.png', lang: 'HTML, Shell', langColor: '#3b82f6', tag: 'Utility', desc: 'Simple PNG compression tool for macOS — batch-compress PNG images with lossless optimization to reduce file sizes.', stars: 4, forks: 2 },
-    { name: 'Softwareupdate-full-installer', url: 'https://github.com/chris1111/Softwareupdate-full-installer', img: 'PICS/Softwareupdate-full-installer.png', lang: 'HTML, Shell', langColor: '#3b82f6', tag: 'Utility', desc: 'Command Line script to download Install macOS — from 10.14 to macOS 26.', stars: 46, forks: 5 }
+    { name: 'Softwareupdate-full-installer', url: 'https://github.com/chris1111/Softwareupdate-full-installer', img: 'PICS/Softwareupdate-full-installer.png', lang: 'HTML, Shell', langColor: '#3b82f6', tag: 'Utility', desc: 'Command Line script to download Install macOS — from 10.14 to macOS 26.', stars: 46, forks: 5 },
+    { name: 'Image Resizer', url: 'https://github.com/chris1111/Image-Resizer', img: 'PICS/ImageResizer.png', lang: 'Shell', langColor: '#f97316', tag: 'Utility', desc: 'This tool is for Resize & convert images to PNG — locally, under the stars.', stars: 93, forks: 14 }
 ];
 
 /* ================== Helpers ================== */
@@ -785,167 +724,88 @@ const countObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.4 });
 document.querySelectorAll('[data-count]').forEach(el => countObserver.observe(el));
 
-/* ================== Utilities Slider ================== */
+/* ================== Utilities Gallery ================== */
 (function () {
-    const root = document.getElementById('slideshow');
-    if (!root) return;
+    const grid  = document.getElementById('utilGrid');
+    const chips = document.getElementById('utilChips');
+    const input = document.getElementById('utilSearch');
+    const empty = document.getElementById('utilEmpty');
+    if (!grid) return;
 
-    const arrowPrev = root.querySelector('.slide-arrow.prev');
+    const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    UTILITIES.forEach(u => {
+    const cards = UTILITIES.map(u => {
         const img = u.img || ('https://opengraph.githubassets.com/1/chris1111/' + u.url.split('/').filter(Boolean).pop());
-
         let stats = '';
-        if (u.lang) {
-            stats += '<span style="display:inline-flex;align-items:center;gap:5px;">' +
-                     '<span class="lang-dot" style="background:' + (u.langColor || '#f97316') + '"></span>' + u.lang + '</span>';
-        }
-        if (u.stars != null) {
-            stats += '<span style="display:inline-flex;align-items:center;gap:3px;">' +
-                     '<span class="iconify" data-icon="lucide:star"></span> ' + u.stars + '</span>';
-        }
-        if (u.forks) {
-            stats += '<span style="display:inline-flex;align-items:center;gap:3px;">' +
-                     '<span class="iconify" data-icon="lucide:git-fork"></span> ' + u.forks + '</span>';
-        }
-        if (stats) stats = '<span class="caption-stats">' + stats + '</span>';
+        if (u.lang) stats += '<span><span class="lang-dot" style="background:' + (u.langColor || '#f97316') + '"></span>' + esc(u.lang) + '</span>';
+        if (u.stars != null) stats += '<span><span class="iconify" data-icon="lucide:star"></span>' + u.stars + '</span>';
+        if (u.forks) stats += '<span><span class="iconify" data-icon="lucide:git-fork"></span>' + u.forks + '</span>';
 
-        const fig = document.createElement('figure');
-        fig.className = 'slide';
-        fig.innerHTML =
-            '<div class="slide-bg" style="background-image:url(\'' + img + '\')"></div>' +
-            '<a class="slide-link" href="' + u.url + '" target="_blank" rel="noopener" aria-label="Open ' + u.name + '">' +
-                '<img class="slide-content" src="' + img + '" alt="' + u.name + '" loading="lazy">' +
-            '</a>' +
-            '<figcaption class="slide-caption"><div>' +
-                '<span class="caption-tag">' + (u.tag || 'Utility') + '</span>' +
-                '<h3 class="caption-title">' + u.name + '</h3>' +
-                '<p class="caption-sub">' + (u.desc || '') + '</p>' +
-                '<div class="caption-row">' + stats +
-                    '<a class="caption-link" href="' + u.url + '" target="_blank" rel="noopener">Open Project <span class="iconify" data-icon="lucide:arrow-up-right"></span></a>' +
-                '</div>' +
-            '</div></figcaption>';
-        root.insertBefore(fig, arrowPrev);
-    });
-
-    document.getElementById('util-badge').textContent =
-        UTILITIES.length + ' utilities — click any slide to open the project';
-
-    const slides   = Array.from(root.querySelectorAll('.slide'));
-    const dotsWrap = root.querySelector('.slide-dots');
-    const counter  = root.querySelector('.slide-counter');
-    const progress = root.querySelector('.slide-progress-bar');
-    const toggle   = document.getElementById('slideToggle');
-
-    const INTERVAL = 6000; // slide speed (ms)
-    const ICONS = {
-        pause: '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',
-        play : '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5.14v13.72c0 .8.88 1.3 1.57.87l10.9-6.86a1.03 1.03 0 0 0 0-1.74L9.57 4.27A1.03 1.03 0 0 0 8 5.14z"/></svg>'
-    };
-
-    let index = 0, playing = true, hoverHold = false, hiddenHold = false;
-    let timeoutId = null, remaining = INTERVAL, startedAt = 0;
-
-    slides.forEach((_, i) => {
-        const b = document.createElement('button');
-        b.className = 'slide-dot' + (i === 0 ? ' active' : '');
-        b.setAttribute('aria-label', 'Go to slide ' + (i + 1));
-        b.addEventListener('click', () => goTo(i));
-        dotsWrap.appendChild(b);
-    });
-    const dots = Array.from(dotsWrap.children);
-    const pad = n => String(n).padStart(2, '0');
-
-    function render() {
-        slides.forEach((s, i) => {
-            s.classList.toggle('active', i === index);
-            s.style.pointerEvents = i === index ? 'auto' : 'none';
+        const a = document.createElement('a');
+        a.className = 'util-card';
+        a.href = u.url; a.target = '_blank'; a.rel = 'noopener';
+        a.setAttribute('aria-label', 'Open ' + u.name);
+        a.innerHTML =
+            '<div class="util-head">' +
+                '<div class="util-icon"><img class="glow" src="' + esc(img) + '" alt="" aria-hidden="true">' +
+                '<img src="' + esc(img) + '" alt="' + esc(u.name) + '" loading="lazy"></div>' +
+                '<span class="iconify util-arrow" data-icon="lucide:arrow-up-right"></span>' +
+            '</div>' +
+            '<span class="util-tag">' + esc(u.tag || 'Utility') + '</span>' +
+            '<h3 class="util-name">' + esc(u.name) + '</h3>' +
+            '<p class="util-desc">' + esc(u.desc) + '</p>' +
+            '<div class="util-stats">' + stats + '</div>';
+        a.addEventListener('mousemove', e => {
+            const r = a.getBoundingClientRect();
+            a.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+            a.style.setProperty('--my', (e.clientY - r.top) + 'px');
         });
-        dots.forEach((d, i) => d.classList.toggle('active', i === index));
-        counter.textContent = pad(index + 1) + ' / ' + pad(slides.length);
-    }
-    function restartProgress(dur) {
-        progress.style.transition = 'none';
-        progress.style.width = '0%';
-        void progress.offsetWidth;
-        progress.style.transition = 'width ' + dur + 'ms linear';
-        progress.style.width = '100%';
-        startedAt = performance.now();
-    }
-    function resetProgress() {
-        progress.style.transition = 'none';
-        progress.style.width = '0%';
-    }
-    function freezeProgress() {
-        const w = getComputedStyle(progress).width;
-        progress.style.transition = 'none';
-        progress.style.width = w;
-        remaining = Math.max(0, INTERVAL - (performance.now() - startedAt));
-    }
-    function schedule() {
-        clearTimeout(timeoutId);
-        restartProgress(remaining);
-        timeoutId = setTimeout(() => goTo(index + 1), remaining);
-    }
-    function unschedule() {
-        clearTimeout(timeoutId);
-        timeoutId = null;
-        freezeProgress();
-    }
-    function goTo(i) {
-        index = (i + slides.length) % slides.length;
-        remaining = INTERVAL;
-        render();
-        if (playing && !hoverHold && !hiddenHold) schedule();
-        else resetProgress();
-    }
-    function setToggle() {
-        toggle.innerHTML = playing ? ICONS.pause : ICONS.play;
-        toggle.classList.toggle('playing', playing);
-        toggle.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
-    }
-
-    toggle.addEventListener('click', () => {
-        if (playing) {
-            playing = false; hoverHold = false; hiddenHold = false;
-            unschedule(); setToggle();
-        } else {
-            playing = true;
-            remaining = Math.max(remaining, 800);
-            schedule(); setToggle();
-        }
+        grid.appendChild(a);
+        return { el: a, tag: u.tag || 'Utility', text: (u.name + ' ' + (u.desc || '') + ' ' + (u.tag || '')).toLowerCase() };
     });
 
-    root.addEventListener('mouseenter', () => { if (playing) { hoverHold = true; unschedule(); } });
-    root.addEventListener('mouseleave', () => {
-        if (!hoverHold) return;
-        hoverHold = false;
-        if (playing) schedule();
+    /* Filter chips: "All" + one per tag, sorted by count */
+    const counts = {};
+    cards.forEach(c => { counts[c.tag] = (counts[c.tag] || 0) + 1; });
+    const tags = ['All'].concat(Object.keys(counts).sort((x, y) => counts[y] - counts[x] || x.localeCompare(y)));
+    let current = 'All';
+    tags.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'util-chip' + (t === 'All' ? ' active' : '');
+        b.type = 'button';
+        b.setAttribute('role', 'tab');
+        b.setAttribute('aria-selected', t === 'All' ? 'true' : 'false');
+        b.innerHTML = esc(t) + ' <span class="n">' + (t === 'All' ? cards.length : counts[t]) + '</span>';
+        b.addEventListener('click', () => {
+            current = t;
+            chips.querySelectorAll('.util-chip').forEach(c => {
+                const on = c === b;
+                c.classList.toggle('active', on);
+                c.setAttribute('aria-selected', on ? 'true' : 'false');
+            });
+            apply();
+        });
+        chips.appendChild(b);
     });
 
-    document.addEventListener('visibilitychange', () => {
-        if (document.hidden) { if (playing) { hiddenHold = true; unschedule(); } }
-        else if (playing && hiddenHold) { hiddenHold = false; schedule(); }
-    });
+    function apply() {
+        const q = input.value.trim().toLowerCase();
+        let shown = 0;
+        cards.forEach(c => {
+            const ok = (current === 'All' || c.tag === current) && (!q || c.text.includes(q));
+            c.el.classList.toggle('hide', !ok);
+            if (ok) {
+                c.el.style.animation = 'none';
+                void c.el.offsetWidth;
+                c.el.style.animation = 'utilIn .45s ease ' + Math.min(shown * 35, 400) + 'ms both';
+                shown++;
+            }
+        });
+        empty.style.display = shown ? 'none' : 'block';
+    }
+    input.addEventListener('input', apply);
 
-    document.getElementById('slidePrev').addEventListener('click', () => goTo(index - 1));
-    document.getElementById('slideNext').addEventListener('click', () => goTo(index + 1));
-    root.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowRight') { goTo(index + 1); e.preventDefault(); }
-        if (e.key === 'ArrowLeft')  { goTo(index - 1); e.preventDefault(); }
-    });
-    let touchX = null;
-    root.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
-    root.addEventListener('touchend', (e) => {
-        if (touchX === null) return;
-        const dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 40) goTo(index + (dx < 0 ? 1 : -1));
-        touchX = null;
-    }, { passive: true });
-
-    setToggle();
-    render();
-    schedule();
+    document.getElementById('util-badge').textContent = UTILITIES.length + ' projects — click any card to open it';
 })();
 
 /* ================== Back to Top ================== */
